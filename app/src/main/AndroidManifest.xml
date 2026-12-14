@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Dipakai saat proses sound sticker berlangsung (connect singkat ke WhatsApp) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <application
+        android:name=".ZyroApplication"
+        android:allowBackup="false"
+        android:label="Zyro"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.Zyro">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Terima share link dari app medsos lain untuk fitur downloader -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Sticker biasa (statis/animasi) via Intent resmi WhatsApp -->
+        <provider
+            android:name=".sticker.StickerContentProvider"
+            android:authorities="com.zyro.app.stickercontentprovider"
+            android:exported="true"
+            android:readPermission="com.whatsapp.sticker.READ" />
+
+        <!-- Foreground service singkat untuk proses sound sticker (Node.js + Baileys) -->
+        <service
+            android:name=".bridge.NodeBridgeService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+    </application>
+</manifest>

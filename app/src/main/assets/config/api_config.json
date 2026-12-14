@@ -1,0 +1,14 @@
+{
+  "_comment": "Template konfigurasi. Nilai API key/endpoint final akan menyusul dari pemilik produk (lihat PRD §6). Jangan commit API key asli ke file ini — gunakan injeksi BuildConfig saat build production.",
+  "downloader": {
+    "baseUrl": "",
+    "endpoints": {
+      "tiktok": "",
+      "instagram": ""
+    }
+  },
+  "soundSticker": {
+    "sessionStoragePath": "local_only",
+    "maxSendFrequencyPerMinute": 5
+  }
+}

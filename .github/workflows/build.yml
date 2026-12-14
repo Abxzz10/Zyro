@@ -1,0 +1,36 @@
+name: Build Zyro APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Catatan: gradle-wrapper.jar belum di-generate di repo ini,
+      # jadi sementara pakai Gradle yang diinstal action ini, bukan ./gradlew.
+      # Setelah generate wrapper (jalankan `gradle wrapper` sekali secara lokal
+      # lalu commit gradle-wrapper.jar), ganti step ini kembali ke ./gradlew.
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: gradle assembleDebug
+        env:
+          DOWNLOADER_API_KEY: ${{ secrets.DOWNLOADER_API_KEY }}
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zyro-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
