@@ -23,6 +23,8 @@ jobs:
       # lalu commit gradle-wrapper.jar), ganti step ini kembali ke ./gradlew.
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
 
       - name: Build debug APK
         run: gradle assembleDebug
