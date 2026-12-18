@@ -5,63 +5,89 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/zyro_page_bg">
+    android:background="@color/zyro_card_bg">
 
-    <!-- Header: sudut bawah melengkung, warna berbeda dari halaman, judul di tengah -->
-    <FrameLayout
+    <!-- Header: putih, judul di tengah, garis aksen pendek di bawahnya -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="100dp"
-        android:background="@drawable/bg_header_rounded">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="28dp"
+        android:paddingBottom="16dp">
 
         <TextView
             android:id="@+id/tvHeaderTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
             android:text="@string/app_name"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="@color/zyro_header_text" />
+            android:textColor="@color/zyro_primary" />
 
-    </FrameLayout>
+        <View
+            android:layout_width="220dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_accent_line" />
 
-    <!-- Area kartu fitur -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardTiktokDownloader"
-        android:layout_width="2.50in"
-        android:layout_height="1.50in"
-        android:layout_margin="20dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="4dp"
-        app:cardBackgroundColor="@color/zyro_card_bg"
-        android:clickable="true"
-        android:focusable="true"
-        android:foreground="?attr/selectableItemBackground">
+    </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center"
-            android:padding="12dp">
+    <!-- Kontainer besar: sudut atas melengkung, menampung kartu fitur -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:background="@drawable/bg_content_rounded_top">
 
-            <ImageView
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/ic_home"
-                app:tint="@color/zyro_primary" />
+        <!-- Handle kecil dekoratif di tepi atas kontainer -->
+        <View
+            android:layout_width="56dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_accent_line" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:text="Downloader\nTikTok"
-                android:textAlignment="center"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+        <!-- Kartu fitur: format landscape -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardTiktokDownloader"
+            android:layout_width="2.50in"
+            android:layout_height="1.50in"
+            android:layout_marginTop="24dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@color/zyro_card_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground">
 
-        </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:padding="12dp">
 
-    </com.google.android.material.card.MaterialCardView>
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_home"
+                    app:tint="@color/zyro_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:text="Downloader\nTikTok"
+                    android:textAlignment="center"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
 
 </LinearLayout>

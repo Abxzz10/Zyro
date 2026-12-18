@@ -6,4 +6,5 @@
     <color name="zyro_card_bg">#FFFFFF</color>
     <color name="zyro_page_bg">#F2EEF9</color>
     <color name="zyro_header_text">#FFFFFF</color>
+    <color name="zyro_accent">#44C6FF</color>
 </resources>
