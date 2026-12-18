@@ -2,4 +2,6 @@
 <resources>
     <color name="zyro_primary">#6750A4</color>
     <color name="zyro_on_primary">#FFFFFF</color>
+    <color name="zyro_divider">#E0E0E0</color>
+    <color name="zyro_card_bg">#FFFFFF</color>
 </resources>

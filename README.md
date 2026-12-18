@@ -2,6 +2,8 @@
 
 Aplikasi Android: Media Downloader + Sticker Maker WhatsApp (termasuk sound sticker via Node.js + Baileys tertanam).
 
+Lihat PRD lengkap di `docs/PRD.md`.
+
 ## Struktur Project
 
 ```

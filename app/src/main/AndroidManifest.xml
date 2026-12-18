@@ -30,6 +30,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.tiktok.TikTokDownloaderActivity"
+            android:exported="false" />
+
         <!-- Sticker biasa (statis/animasi) via Intent resmi WhatsApp -->
         <provider
             android:name=".sticker.StickerContentProvider"

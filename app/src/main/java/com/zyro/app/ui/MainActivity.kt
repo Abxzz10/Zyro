@@ -2,15 +2,36 @@ package com.zyro.app.ui
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.zyro.app.R
+import com.zyro.app.ui.home.HomeFragment
 
 /**
- * Activity utama: entry point UI untuk fitur Downloader dan Sticker Maker.
- * TODO: setup navigasi antar fitur (downloader, sticker biasa, sound sticker).
+ * Activity utama: host BottomNavigationView dan fragment-fragment fitur.
+ * Untuk sekarang hanya ada satu tab: Beranda.
  */
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragmentContainer, HomeFragment())
+                .commit()
+        }
+
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_beranda -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, HomeFragment())
+                        .commit()
+                    true
+                }
+                else -> false
+            }
+        }
     }
 }
