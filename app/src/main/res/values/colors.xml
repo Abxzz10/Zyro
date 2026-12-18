@@ -4,4 +4,6 @@
     <color name="zyro_on_primary">#FFFFFF</color>
     <color name="zyro_divider">#E0E0E0</color>
     <color name="zyro_card_bg">#FFFFFF</color>
+    <color name="zyro_page_bg">#F2EEF9</color>
+    <color name="zyro_header_text">#FFFFFF</color>
 </resources>
