@@ -31,8 +31,18 @@ jobs:
         env:
           DOWNLOADER_API_KEY: ${{ secrets.DOWNLOADER_API_KEY }}
 
+      # Rename APK menjadi zyro-debug-<ddmmyyyyHHMMSS> (WIB) agar unik tiap build
+      - name: Rename APK
+        run: |
+          STAMP=$(TZ=Asia/Jakarta date '+%d%m%Y%H%M%S')
+          APK_DIR=app/build/outputs/apk/debug
+          SRC=$(ls "$APK_DIR"/*.apk 2>/dev/null | head -n1)
+          # Hentikan build jika APK tidak ditemukan
+          [ -f "$SRC" ] || { echo "APK tidak ditemukan di $APK_DIR"; exit 1; }
+          mv "$SRC" "$APK_DIR/zyro-debug-${STAMP}.apk"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: zyro-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: app/build/outputs/apk/debug/zyro-debug-*.apk
