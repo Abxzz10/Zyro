@@ -191,12 +191,33 @@
                     app:cornerRadius="16dp"
                     app:backgroundTint="@color/zyro_accent" />
 
-                <ProgressBar
-                    android:id="@+id/progressDownload"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/downloadProgressGroup"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:visibility="gone" />
+                    android:orientation="vertical"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone">
+
+                    <ProgressBar
+                        android:id="@+id/progressDownload"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressTint="@color/zyro_accent" />
+
+                    <TextView
+                        android:id="@+id/tvDownloadPercent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:textSize="12sp"
+                        android:textColor="@color/zyro_text_muted" />
+
+                </LinearLayout>
 
             </LinearLayout>
 

@@ -120,11 +120,23 @@ class TikTokDownloaderActivity : AppCompatActivity() {
     private fun startDownload(info: TikTokVideoInfo) {
         binding.btnDownloadVideo.isEnabled = false
         binding.btnDownloadVideo.text = getString(R.string.btn_downloading)
-        binding.progressDownload.visibility = View.VISIBLE
+        binding.downloadProgressGroup.visibility = View.VISIBLE
+        binding.progressDownload.isIndeterminate = true
+        binding.progressDownload.progress = 0
+        binding.tvDownloadPercent.text = getString(R.string.btn_downloading)
 
         lifecycleScope.launch {
-            val result = mediaDownloader.downloadVideo(info)
-            binding.progressDownload.visibility = View.GONE
+            val result = mediaDownloader.downloadVideo(info) { percent ->
+                if (percent == null) {
+                    binding.progressDownload.isIndeterminate = true
+                    binding.tvDownloadPercent.text = getString(R.string.btn_downloading)
+                } else {
+                    binding.progressDownload.isIndeterminate = false
+                    binding.progressDownload.progress = percent
+                    binding.tvDownloadPercent.text = "$percent%"
+                }
+            }
+            binding.downloadProgressGroup.visibility = View.GONE
             binding.btnDownloadVideo.isEnabled = true
             binding.btnDownloadVideo.text = getString(R.string.btn_download_video)
 

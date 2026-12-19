@@ -97,8 +97,16 @@ class MediaDownloader(private val context: Context) {
         }
     }
 
-    /** Unduh file video TikTok dan simpan ke penyimpanan perangkat (Movies/Zyro). */
-    suspend fun downloadVideo(info: TikTokVideoInfo): Result<Uri> = withContext(Dispatchers.IO) {
+    /**
+     * Unduh file video TikTok dan simpan ke penyimpanan perangkat (Movies/Zyro).
+     * [onProgress] dipanggil di Main thread: nilai 0-100 untuk persentase (saat ukuran file
+     * diketahui dari header Content-Length), atau null jika ukurannya tidak diketahui
+     * (indikator sebaiknya ditampilkan sebagai indeterminate).
+     */
+    suspend fun downloadVideo(
+        info: TikTokVideoInfo,
+        onProgress: (percent: Int?) -> Unit = {}
+    ): Result<Uri> = withContext(Dispatchers.IO) {
         try {
             val request = Request.Builder().url(info.videoUrl).get().build()
 
@@ -116,7 +124,32 @@ class MediaDownloader(private val context: Context) {
                 val output = context.contentResolver.openOutputStream(uri)
                     ?: return@withContext Result.failure(IOException("Gagal menulis file di penyimpanan perangkat"))
 
-                output.use { out -> body.byteStream().use { input -> input.copyTo(out) } }
+                val contentLength = body.contentLength()
+                withContext(Dispatchers.Main) { onProgress(if (contentLength > 0) 0 else null) }
+
+                var bytesRead = 0L
+                var lastPercent = 0
+                val buffer = ByteArray(8 * 1024)
+
+                output.use { out ->
+                    body.byteStream().use { input ->
+                        while (true) {
+                            val read = input.read(buffer)
+                            if (read == -1) break
+                            out.write(buffer, 0, read)
+                            bytesRead += read
+
+                            if (contentLength > 0) {
+                                val percent = ((bytesRead * 100) / contentLength).toInt().coerceIn(0, 100)
+                                if (percent != lastPercent) {
+                                    lastPercent = percent
+                                    withContext(Dispatchers.Main) { onProgress(percent) }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 finalizePending(uri)
                 Result.success(uri)
             }
