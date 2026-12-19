@@ -1,9 +1,9 @@
 {
-  "_comment": "Template konfigurasi. Nilai API key/endpoint final akan menyusul dari pemilik produk (lihat PRD §6). Jangan commit API key asli ke file ini — gunakan injeksi BuildConfig saat build production.",
+  "_comment": "Konfigurasi non-sensitif downloader (base URL & endpoint). API key sensitif TIDAK disimpan di sini - disuntikkan terpisah lewat BuildConfig.ARISU_API_KEY (lihat gradle.properties & app/build.gradle.kts, docs/PRD.md §6).",
   "downloader": {
-    "baseUrl": "",
+    "baseUrl": "https://api.arisusoft.com/api/v2",
     "endpoints": {
-      "tiktok": "",
+      "tiktok": "/downloader/tiktok",
       "instagram": ""
     }
   },

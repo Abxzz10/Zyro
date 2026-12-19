@@ -1,4 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Zyro</string>
+
+    <!-- Downloader TikTok -->
+    <string name="tiktok_downloader_title">Downloader TikTok</string>
+    <string name="tiktok_link_hint">Tempel link video TikTok</string>
+    <string name="tiktok_link_error">Masukkan link video TikTok yang valid</string>
+    <string name="btn_download">Download</string>
+    <string name="btn_download_video">Download Video</string>
+    <string name="btn_downloading">Mengunduh…</string>
+    <string name="tiktok_download_success">Video tersimpan di Movies/Zyro</string>
+    <string name="storage_permission_needed">Izin penyimpanan diperlukan untuk menyimpan video</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_thumbnail">Thumbnail video TikTok</string>
 </resources>

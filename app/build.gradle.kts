@@ -13,13 +13,18 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "0.1.0"
+
+        // API key sensitif downloader (Arisu), diambil dari gradle.properties (lihat docs/PRD.md §6).
+        buildConfigField(
+            "String",
+            "ARISU_API_KEY",
+            "\"${project.findProperty("ARISU_API_KEY") ?: ""}\""
+        )
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // API key / endpoint sensitif disuntikkan via BuildConfig saat build production
-            // buildConfigField("String", "DOWNLOADER_API_KEY", "\"${System.getenv("DOWNLOADER_API_KEY")}\"")
         }
     }
 
@@ -44,6 +49,13 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
     implementation("androidx.fragment:fragment-ktx:1.8.3")
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
+    implementation("androidx.activity:activity-ktx:1.9.3")
+
+    // Downloader TikTok: HTTP client, JSON (org.json bawaan Android), coroutine, image loading thumbnail
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+    implementation("io.coil-kt:coil:2.7.0")
 
     // Runtime Node.js tertanam untuk Baileys (sound sticker)
     // implementation("io.github.nodejs-mobile:nodejs-mobile-android:<version>")
