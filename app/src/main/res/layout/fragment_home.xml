@@ -1,93 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@color/zyro_card_bg">
 
-    <!-- Header: putih, judul di tengah, garis aksen pendek di bawahnya -->
-    <LinearLayout
+    <!-- App bar: header (pinned) + area info (bisa discroll/collapse) -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingTop="28dp"
-        android:paddingBottom="16dp">
+        android:background="@color/zyro_card_bg"
+        app:elevation="0dp">
 
-        <TextView
-            android:id="@+id/tvHeaderTitle"
-            android:layout_width="wrap_content"
+        <!-- Header: judul di tengah + garis aksen. Tidak punya scrollFlags -> selalu terlihat (pinned) -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="@color/zyro_primary" />
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingTop="28dp"
+            android:paddingBottom="16dp">
 
-        <View
-            android:layout_width="220dp"
-            android:layout_height="3dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_accent_line" />
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/zyro_primary" />
 
-    </LinearLayout>
+            <View
+                android:layout_width="220dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_accent_line" />
 
-    <!-- Kontainer besar: sudut atas melengkung, menampung kartu fitur -->
-    <LinearLayout
+        </LinearLayout>
+
+        <!-- Area informasi: masih kosong, akan diisi konten nanti.
+             Ikut tertarik/collapse ke atas saat kartu fitur di-scroll. -->
+        <FrameLayout
+            android:id="@+id/infoArea"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            app:layout_scrollFlags="scroll">
+
+            <!-- TODO: konten informasi (pengumuman, promosi, dll) -->
+
+        </FrameLayout>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Konten kartu fitur: pada posisi awal terlihat penuh (fillViewport),
+         saat di-scroll ke atas akan ikut tertarik bersama AppBarLayout hingga
+         mentok di bawah header, baru setelah itu isi di dalamnya (kartu-kartu)
+         bisa discroll sendiri tanpa memengaruhi posisi background. -->
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:background="@drawable/bg_content_rounded_top">
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <!-- Handle kecil dekoratif di tepi atas kontainer -->
-        <View
-            android:layout_width="56dp"
-            android:layout_height="4dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_accent_line" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:background="@drawable/bg_content_rounded_top">
 
-        <!-- Kartu fitur: format landscape -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardTiktokDownloader"
-            android:layout_width="2.50in"
-            android:layout_height="1.50in"
-            android:layout_marginTop="24dp"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="4dp"
-            app:cardBackgroundColor="@color/zyro_card_bg"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground">
+            <!-- Handle kecil dekoratif di tepi atas kontainer -->
+            <View
+                android:layout_width="56dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_accent_line" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center"
-                android:padding="12dp">
+            <!-- Kartu fitur: format landscape -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardTiktokDownloader"
+                android:layout_width="2.50in"
+                android:layout_height="1.50in"
+                android:layout_marginTop="24dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/zyro_card_bg"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
 
-                <ImageView
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:src="@drawable/ic_home"
-                    app:tint="@color/zyro_primary" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:padding="12dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:text="Downloader\nTikTok"
-                    android:textAlignment="center"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:src="@drawable/ic_home"
+                        app:tint="@color/zyro_primary" />
 
-            </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:text="Downloader\nTikTok"
+                        android:textAlignment="center"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-        </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
 
-    </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-</LinearLayout>
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
