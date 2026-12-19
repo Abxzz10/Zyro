@@ -4,14 +4,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/zyro_card_bg">
+    android:background="@color/zyro_minimal_bg">
 
     <!-- App bar: header (pinned) + area info (bisa discroll/collapse) -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/zyro_card_bg"
+        android:background="@android:color/transparent"
         app:elevation="0dp">
 
         <!-- Header: judul di tengah + garis aksen. Tidak punya scrollFlags -> selalu terlihat (pinned) -->
@@ -20,6 +20,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center_horizontal"
+            android:background="@drawable/bg_header_flat"
             android:paddingTop="28dp"
             android:paddingBottom="16dp">
 
@@ -30,7 +31,7 @@
                 android:text="@string/app_name"
                 android:textSize="26sp"
                 android:textStyle="bold"
-                android:textColor="@color/zyro_primary" />
+                android:textColor="@color/zyro_text_dark" />
 
             <View
                 android:layout_width="220dp"
@@ -46,6 +47,8 @@
             android:id="@+id/infoArea"
             android:layout_width="match_parent"
             android:layout_height="160dp"
+            android:layout_margin="16dp"
+            android:background="@drawable/bg_info_flat"
             app:layout_scrollFlags="scroll">
 
             <!-- TODO: konten informasi (pengumuman, promosi, dll) -->
@@ -69,7 +72,7 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:gravity="center_horizontal"
-            android:background="@drawable/bg_content_rounded_top">
+            android:background="@drawable/bg_content_flat_rounded_top">
 
             <!-- Handle kecil dekoratif di tepi atas kontainer -->
             <View
@@ -85,8 +88,10 @@
                 android:layout_height="1.50in"
                 android:layout_marginTop="24dp"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="@color/zyro_card_bg"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/zyro_minimal_bg"
+                app:strokeColor="@color/zyro_minimal_border"
+                app:strokeWidth="1dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground">
@@ -102,7 +107,7 @@
                         android:layout_width="36dp"
                         android:layout_height="36dp"
                         android:src="@drawable/ic_home"
-                        app:tint="@color/zyro_primary" />
+                        app:tint="@color/zyro_text_dark" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -110,6 +115,7 @@
                         android:layout_marginStart="14dp"
                         android:text="Downloader\nTikTok"
                         android:textAlignment="center"
+                        android:textColor="@color/zyro_text_dark"
                         android:textSize="15sp"
                         android:textStyle="bold" />
 
