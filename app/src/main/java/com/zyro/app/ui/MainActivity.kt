@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.zyro.app.R
+import com.zyro.app.ui.anim.playSelectBounce
 import com.zyro.app.ui.home.HomeFragment
 
 /**
@@ -28,6 +29,7 @@ class MainActivity : AppCompatActivity() {
                     supportFragmentManager.beginTransaction()
                         .replace(R.id.fragmentContainer, HomeFragment())
                         .commit()
+                    bottomNav.findViewById<android.view.View>(item.itemId)?.playSelectBounce()
                     true
                 }
                 else -> false

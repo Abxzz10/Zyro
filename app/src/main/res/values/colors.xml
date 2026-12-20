@@ -1,28 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Palet Neumorphism Zyro: permukaan lembut satu warna dasar,
+    <!-- Palet Neumorphism Zyro "Tropical Aqua": permukaan lembut satu warna dasar,
          kedalaman dibentuk lewat sepasang bayangan (terang & gelap), bukan garis/batas. -->
 
     <!-- Permukaan dasar -->
-    <color name="zyro_neu_base">#E8E5F1</color>
-    <color name="zyro_neu_base_dim">#DEDAEC</color>
+    <color name="zyro_neu_base">#E8FFFB</color>
+    <color name="zyro_neu_base_dim">#DAF3EE</color>
 
-    <!-- Pasangan bayangan (cembung/raised) -->
+    <!-- Pasangan bayangan (cembung/raised), dibuat lebih lembut/kurang kontras
+         agar efek permukaan terasa halus, bukan menonjol tajam -->
     <color name="zyro_neu_shadow_light">#FFFFFF</color>
-    <color name="zyro_neu_shadow_dark">#B6AED2</color>
-    <color name="zyro_neu_shadow_dark_soft">#C7C0DF</color>
+    <color name="zyro_neu_shadow_dark">#C3E6DE</color>
+    <color name="zyro_neu_shadow_dark_soft">#D2EEE8</color>
 
     <!-- Indikator tab aktif pada navigasi bawah -->
-    <color name="zyro_neu_indicator">#D9D2EE</color>
+    <color name="zyro_neu_indicator">#C9F0E8</color>
 
     <!-- Aksen warna -->
-    <color name="zyro_primary">#6C4FB6</color>
+    <color name="zyro_primary">#007E7A</color>
     <color name="zyro_on_primary">#FFFFFF</color>
-    <color name="zyro_accent">#2FB6E8</color>
+    <color name="zyro_accent">#00B3A6</color>
     <color name="zyro_error">#D5494B</color>
-    <color name="zyro_error_bg">#F9E4E2</color>
+    <color name="zyro_error_bg">#FBE4E2</color>
 
     <!-- Teks -->
-    <color name="zyro_text_dark">#36314A</color>
-    <color name="zyro_text_muted">#86809E</color>
+    <color name="zyro_text_dark">#123836</color>
+    <color name="zyro_text_muted">#5E8783</color>
 </resources>

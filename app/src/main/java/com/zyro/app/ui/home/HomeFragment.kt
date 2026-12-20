@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.google.android.material.card.MaterialCardView
 import com.zyro.app.R
+import com.zyro.app.ui.anim.applyPressScaleAnimation
 import com.zyro.app.ui.tiktok.TikTokDownloaderActivity
 
 /**
@@ -20,8 +21,10 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         super.onViewCreated(view, savedInstanceState)
 
         val cardTiktokDownloader = view.findViewById<MaterialCardView>(R.id.cardTiktokDownloader)
+        cardTiktokDownloader.applyPressScaleAnimation()
         cardTiktokDownloader.setOnClickListener {
             startActivity(Intent(requireContext(), TikTokDownloaderActivity::class.java))
+            requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
         }
     }
 }

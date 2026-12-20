@@ -21,23 +21,23 @@
             android:orientation="vertical"
             android:gravity="center_horizontal"
             android:background="@drawable/bg_neu_header"
-            android:paddingTop="30dp"
-            android:paddingBottom="20dp">
+            android:paddingTop="22dp"
+            android:paddingBottom="14dp">
 
             <TextView
                 android:id="@+id/tvHeaderTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/app_name"
-                android:textSize="28sp"
+                android:textSize="22sp"
                 android:textStyle="bold"
                 android:letterSpacing="0.02"
                 android:textColor="@color/zyro_text_dark" />
 
             <View
-                android:layout_width="56dp"
-                android:layout_height="4dp"
-                android:layout_marginTop="12dp"
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_neu_accent_line" />
 
         </LinearLayout>
@@ -47,10 +47,10 @@
         <FrameLayout
             android:id="@+id/infoArea"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="14dp"
+            android:layout_height="110dp"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/bg_neu_info_panel"
             app:layout_scrollFlags="scroll">
 
@@ -75,13 +75,13 @@
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:background="@drawable/bg_neu_content_top"
-            android:paddingBottom="120dp">
+            android:paddingBottom="100dp">
 
             <!-- Handle kecil dekoratif di tepi atas kontainer -->
             <View
-                android:layout_width="48dp"
-                android:layout_height="4dp"
-                android:layout_marginTop="14dp"
+                android:layout_width="36dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="10dp"
                 android:layout_gravity="center_horizontal"
                 android:background="@drawable/bg_neu_accent_line"
                 android:alpha="0.35" />
@@ -90,10 +90,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start"
-                android:layout_marginStart="24dp"
-                android:layout_marginTop="22dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="16dp"
                 android:text="@string/section_fitur_utama"
-                android:textSize="15sp"
+                android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="@color/zyro_text_muted" />
 
@@ -104,21 +104,21 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="start"
-                android:paddingHorizontal="20dp"
-                android:paddingTop="16dp">
+                android:paddingHorizontal="16dp"
+                android:paddingTop="12dp">
 
                 <!-- Bungkus kartu: menyediakan bayangan cembung (raised) di belakang kartu -->
                 <FrameLayout
-                    android:layout_width="152dp"
-                    android:layout_height="152dp"
+                    android:layout_width="124dp"
+                    android:layout_height="124dp"
                     android:background="@drawable/bg_neu_card_raised">
 
                     <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardTiktokDownloader"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_margin="6dp"
-                        app:cardCornerRadius="24dp"
+                        android:layout_margin="4dp"
+                        app:cardCornerRadius="18dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp"
                         app:cardBackgroundColor="@color/zyro_neu_base"
@@ -131,16 +131,16 @@
                             android:layout_height="match_parent"
                             android:orientation="vertical"
                             android:gravity="center"
-                            android:padding="12dp">
+                            android:padding="10dp">
 
                             <FrameLayout
-                                android:layout_width="56dp"
-                                android:layout_height="56dp"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
                                 android:background="@drawable/bg_neu_circle_raised">
 
                                 <ImageView
-                                    android:layout_width="26dp"
-                                    android:layout_height="26dp"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
                                     android:layout_gravity="center"
                                     android:src="@drawable/ic_download"
                                     app:tint="@color/zyro_primary" />
@@ -150,11 +150,11 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="12dp"
+                                android:layout_marginTop="8dp"
                                 android:text="Downloader\nTikTok"
                                 android:textAlignment="center"
                                 android:textColor="@color/zyro_text_dark"
-                                android:textSize="13sp"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:lineSpacingExtra="2sp" />
 

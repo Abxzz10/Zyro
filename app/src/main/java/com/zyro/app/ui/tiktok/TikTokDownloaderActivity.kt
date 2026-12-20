@@ -16,6 +16,8 @@ import com.zyro.app.R
 import com.zyro.app.databinding.ActivityTiktokDownloaderBinding
 import com.zyro.app.downloader.MediaDownloader
 import com.zyro.app.downloader.TikTokVideoInfo
+import com.zyro.app.ui.anim.applyPressScaleAnimation
+import com.zyro.app.ui.anim.revealFadeUp
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Locale
@@ -53,9 +55,18 @@ class TikTokDownloaderActivity : AppCompatActivity() {
 
         mediaDownloader = MediaDownloader(applicationContext)
 
+        binding.btnBack.applyPressScaleAnimation()
+        binding.btnFetchInfo.applyPressScaleAnimation()
+        binding.btnDownloadVideo.applyPressScaleAnimation()
+
         binding.btnBack.setOnClickListener { finish() }
         binding.btnFetchInfo.setOnClickListener { onFetchInfoClicked() }
         binding.btnDownloadVideo.setOnClickListener { onDownloadVideoClicked() }
+    }
+
+    override fun finish() {
+        super.finish()
+        overridePendingTransition(R.anim.slide_in_left, R.anim.slide_out_right)
     }
 
     private fun onFetchInfoClicked() {
@@ -82,7 +93,7 @@ class TikTokDownloaderActivity : AppCompatActivity() {
                 showInfo(info)
             }.onFailure { e ->
                 binding.tvError.text = e.message ?: getString(R.string.tiktok_link_error)
-                binding.tvError.visibility = View.VISIBLE
+                binding.tvError.revealFadeUp(8f)
             }
         }
     }
@@ -100,7 +111,7 @@ class TikTokDownloaderActivity : AppCompatActivity() {
             append("   💬 ${numberFormat.format(info.comments)}")
             append("   🔁 ${numberFormat.format(info.shares)}")
         }
-        binding.resultContainer.visibility = View.VISIBLE
+        binding.resultContainer.revealFadeUp()
     }
 
     private fun onDownloadVideoClicked() {
