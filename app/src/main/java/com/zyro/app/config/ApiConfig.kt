@@ -10,7 +10,11 @@ import org.json.JSONObject
  */
 data class ApiConfig(
     val downloaderBaseUrl: String,
-    val tiktokEndpoint: String
+    val tiktokEndpoint: String,
+    val youtubeInfoEndpoint: String,
+    val youtubeMp3Endpoint: String,
+    val youtubeMp4Endpoint: String,
+    val youtubeMp4HdEndpoint: String
 ) {
     companion object {
         private const val CONFIG_PATH = "config/api_config.json"
@@ -22,7 +26,11 @@ data class ApiConfig(
             val endpoints = downloader.getJSONObject("endpoints")
             return ApiConfig(
                 downloaderBaseUrl = downloader.optString("baseUrl"),
-                tiktokEndpoint = endpoints.optString("tiktok")
+                tiktokEndpoint = endpoints.optString("tiktok"),
+                youtubeInfoEndpoint = endpoints.optString("youtubeInfo"),
+                youtubeMp3Endpoint = endpoints.optString("youtubeMp3"),
+                youtubeMp4Endpoint = endpoints.optString("youtubeMp4"),
+                youtubeMp4HdEndpoint = endpoints.optString("youtubeMp4Hd")
             )
         }
     }

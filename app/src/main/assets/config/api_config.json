@@ -4,7 +4,11 @@
     "baseUrl": "https://api.arisusoft.com/api/v2",
     "endpoints": {
       "tiktok": "/downloader/tiktok",
-      "instagram": ""
+      "instagram": "",
+      "youtubeInfo": "/youtube/info",
+      "youtubeMp3": "/youtube/mp3",
+      "youtubeMp4": "/youtube/mp4",
+      "youtubeMp4Hd": "/youtube/mp4hd"
     }
   },
   "soundSticker": {

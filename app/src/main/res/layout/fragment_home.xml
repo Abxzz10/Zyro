@@ -164,6 +164,64 @@
 
                 </FrameLayout>
 
+                <!-- Bungkus kartu: menyediakan bayangan cembung (raised) di belakang kartu -->
+                <FrameLayout
+                    android:layout_width="124dp"
+                    android:layout_height="124dp"
+                    android:layout_marginStart="14dp"
+                    android:background="@drawable/bg_neu_card_raised">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardYoutubeDownloader"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_margin="4dp"
+                        app:cardCornerRadius="18dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        app:cardBackgroundColor="@color/zyro_neu_base"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="10dp">
+
+                            <FrameLayout
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:background="@drawable/bg_neu_circle_raised">
+
+                                <ImageView
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_youtube"
+                                    app:tint="@color/zyro_accent" />
+
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:text="Downloader\nYouTube"
+                                android:textAlignment="center"
+                                android:textColor="@color/zyro_text_dark"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                android:lineSpacingExtra="2sp" />
+
+                        </LinearLayout>
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </FrameLayout>
+
             </LinearLayout>
 
         </LinearLayout>

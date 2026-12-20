@@ -14,4 +14,16 @@
     <string name="storage_permission_needed">Izin penyimpanan diperlukan untuk menyimpan video</string>
     <string name="cd_back">Kembali</string>
     <string name="cd_thumbnail">Thumbnail video TikTok</string>
+
+    <!-- Downloader YouTube -->
+    <string name="youtube_downloader_title">Downloader YouTube</string>
+    <string name="youtube_link_hint">Tempel link video YouTube</string>
+    <string name="youtube_link_error">Masukkan link video YouTube yang valid</string>
+    <string name="btn_format_mp3">MP3</string>
+    <string name="btn_format_mp4">MP4</string>
+    <string name="btn_format_mp4hd">MP4 HD</string>
+    <string name="youtube_processing_format">Memproses %1$s…</string>
+    <string name="youtube_download_success_audio">Audio tersimpan di Music/Zyro</string>
+    <string name="youtube_download_success_video">Video tersimpan di Movies/Zyro</string>
+    <string name="cd_thumbnail_youtube">Thumbnail video YouTube</string>
 </resources>

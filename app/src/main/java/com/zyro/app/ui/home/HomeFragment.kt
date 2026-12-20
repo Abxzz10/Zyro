@@ -10,10 +10,11 @@ import com.google.android.material.card.MaterialCardView
 import com.zyro.app.R
 import com.zyro.app.ui.anim.applyPressScaleAnimation
 import com.zyro.app.ui.tiktok.TikTokDownloaderActivity
+import com.zyro.app.ui.youtube.YoutubeDownloaderActivity
 
 /**
  * Halaman Beranda: header "Zyro" + daftar kartu fitur.
- * Untuk sekarang hanya ada satu kartu: Downloader TikTok.
+ * Untuk sekarang ada dua kartu: Downloader TikTok & Downloader YouTube.
  */
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -24,6 +25,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         cardTiktokDownloader.applyPressScaleAnimation()
         cardTiktokDownloader.setOnClickListener {
             startActivity(Intent(requireContext(), TikTokDownloaderActivity::class.java))
+            requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
+        }
+
+        val cardYoutubeDownloader = view.findViewById<MaterialCardView>(R.id.cardYoutubeDownloader)
+        cardYoutubeDownloader.applyPressScaleAnimation()
+        cardYoutubeDownloader.setOnClickListener {
+            startActivity(Intent(requireContext(), YoutubeDownloaderActivity::class.java))
             requireActivity().overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left)
         }
     }

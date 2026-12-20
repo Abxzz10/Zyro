@@ -18,6 +18,7 @@
 
     <!-- Aksen warna -->
     <color name="zyro_primary">#007E7A</color>
+    <color name="zyro_primary_dark">#004D4D</color>
     <color name="zyro_on_primary">#FFFFFF</color>
     <color name="zyro_accent">#00B3A6</color>
     <color name="zyro_error">#D5494B</color>
