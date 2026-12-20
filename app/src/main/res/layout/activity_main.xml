@@ -28,7 +28,6 @@
         app:labelVisibilityMode="unlabeled"
         app:itemIconTint="@color/nav_icon_tint_selector"
         app:itemRippleColor="@android:color/transparent"
-        app:itemActiveIndicatorColor="@color/zyro_neu_indicator"
         app:itemPaddingTop="14dp"
         app:itemPaddingBottom="14dp"
         app:menu="@menu/bottom_nav_menu"
