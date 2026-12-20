@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel header: permukaan cembung (raised). Sudut hanya melengkung di bawah
+     karena menempel di tepi atas layar. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- bayangan gelap, mengintip di sisi kanan-bawah -->
+    <item android:top="6dp" android:left="6dp" android:right="0dp" android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/zyro_neu_shadow_dark" />
+            <corners android:bottomLeftRadius="28dp" android:bottomRightRadius="28dp" />
+        </shape>
+    </item>
+
+    <!-- bayangan terang, mengintip di sisi kiri-atas -->
+    <item android:top="0dp" android:left="0dp" android:right="6dp" android:bottom="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/zyro_neu_shadow_light" />
+            <corners android:bottomLeftRadius="28dp" android:bottomRightRadius="28dp" />
+        </shape>
+    </item>
+
+    <!-- permukaan utama -->
+    <item android:top="0dp" android:left="6dp" android:right="6dp" android:bottom="6dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/zyro_neu_base" />
+            <corners android:bottomLeftRadius="24dp" android:bottomRightRadius="24dp" />
+        </shape>
+    </item>
+
+</layer-list>

@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/zyro_minimal_surface">
+    android:background="@color/zyro_neu_base">
 
     <FrameLayout
         android:id="@+id/fragmentContainer"
@@ -15,18 +15,22 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintBottom_toBottomOf="parent" />
 
-    <!-- Bottom navigation melayang berbentuk pil (flat minimalis) -->
+    <!-- Navigasi bawah mengambang, gaya Neumorphism (permukaan cembung/raised) -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
         android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="24dp"
-        android:elevation="2dp"
-        android:background="@drawable/bg_bottom_nav_flat"
+        android:layout_height="68dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginEnd="28dp"
+        android:layout_marginBottom="28dp"
+        android:elevation="0dp"
+        android:background="@drawable/bg_neu_bottom_nav"
         app:labelVisibilityMode="unlabeled"
-        app:itemIconTint="@color/zyro_text_dark"
+        app:itemIconTint="@color/nav_icon_tint_selector"
+        app:itemRippleColor="@android:color/transparent"
+        app:itemActiveIndicatorColor="@color/zyro_neu_indicator"
+        app:itemPaddingTop="14dp"
+        app:itemPaddingBottom="14dp"
         app:menu="@menu/bottom_nav_menu"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

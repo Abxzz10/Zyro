@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Zyro</string>
+    <string name="section_fitur_utama">Fitur Utama</string>
 
     <!-- Downloader TikTok -->
     <string name="tiktok_downloader_title">Downloader TikTok</string>

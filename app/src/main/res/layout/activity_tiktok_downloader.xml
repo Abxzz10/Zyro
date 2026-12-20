@@ -4,18 +4,18 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/zyro_minimal_bg">
+    android:background="@color/zyro_neu_base">
 
-    <!-- Header: tombol kembali + judul halaman -->
+    <!-- Header: tombol kembali (chip bulat) + judul halaman -->
     <LinearLayout
         android:id="@+id/header"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center_horizontal"
-        android:background="@drawable/bg_header_flat"
-        android:paddingTop="28dp"
-        android:paddingBottom="16dp"
+        android:background="@drawable/bg_neu_header"
+        android:paddingTop="30dp"
+        android:paddingBottom="20dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -26,13 +26,14 @@
 
             <ImageButton
                 android:id="@+id/btnBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="12dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
+                android:layout_marginStart="20dp"
+                android:padding="10dp"
+                android:background="@drawable/bg_neu_circle_selector"
                 android:src="@drawable/ic_back"
-                app:tint="@color/zyro_text_dark"
+                app:tint="@color/zyro_primary"
                 android:contentDescription="@string/cd_back" />
 
             <TextView
@@ -40,17 +41,17 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:text="@string/tiktok_downloader_title"
-                android:textSize="20sp"
+                android:textSize="19sp"
                 android:textStyle="bold"
                 android:textColor="@color/zyro_text_dark" />
 
         </FrameLayout>
 
         <View
-            android:layout_width="120dp"
-            android:layout_height="3dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_accent_line" />
+            android:layout_width="56dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_neu_accent_line" />
 
     </LinearLayout>
 
@@ -68,57 +69,77 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@color/zyro_minimal_surface"
-            android:padding="20dp">
+            android:background="@color/zyro_neu_base"
+            android:padding="24dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilLink"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            <!-- Kolom input: terlihat terukir/cekung ke dalam permukaan -->
+            <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="@string/tiktok_link_hint"
-                app:boxCornerRadiusTopStart="16dp"
-                app:boxCornerRadiusTopEnd="16dp"
-                app:boxCornerRadiusBottomStart="16dp"
-                app:boxCornerRadiusBottomEnd="16dp"
-                app:boxStrokeColor="@color/zyro_primary"
-                app:hintTextColor="@color/zyro_text_muted">
+                android:background="@drawable/bg_neu_field_inset"
+                android:paddingHorizontal="18dp">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etTiktokLink"
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilLink"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textUri"
-                    android:maxLines="1"
-                    android:textColor="@color/zyro_text_dark" />
+                    app:boxBackgroundMode="none"
+                    app:hintEnabled="false"
+                    app:errorTextColor="@color/zyro_error">
 
-            </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etTiktokLink"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:hint="@string/tiktok_link_hint"
+                        android:textColorHint="@color/zyro_text_muted"
+                        android:inputType="textUri"
+                        android:maxLines="1"
+                        android:paddingVertical="14dp"
+                        android:textColor="@color/zyro_text_dark" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </FrameLayout>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFetchInfo"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="14dp"
+                android:layout_height="54dp"
+                android:layout_marginTop="18dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:background="@drawable/bg_neu_button_selector"
                 android:text="@string/btn_download"
                 android:textAllCaps="false"
-                app:cornerRadius="16dp"
-                app:backgroundTint="@color/zyro_primary" />
+                android:textColor="@color/zyro_primary"
+                android:textStyle="bold"
+                app:icon="@drawable/ic_download"
+                app:iconTint="@color/zyro_primary"
+                app:iconGravity="textStart" />
 
             <ProgressBar
                 android:id="@+id/progressFetch"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="22dp"
+                android:indeterminateTint="@color/zyro_primary"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvError"
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_error_chip"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp"
                 android:gravity="center"
-                android:textColor="#D32F2F"
+                android:textColor="@color/zyro_error"
                 android:textSize="13sp"
                 android:visibility="gone" />
 
@@ -129,33 +150,41 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center_horizontal"
-                android:background="@drawable/bg_info_flat"
-                android:padding="20dp"
-                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_neu_info_panel"
+                android:padding="22dp"
+                android:layout_marginTop="26dp"
                 android:visibility="gone">
 
-                <com.google.android.material.card.MaterialCardView
+                <FrameLayout
                     android:layout_width="170dp"
                     android:layout_height="260dp"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp"
-                    app:strokeColor="@color/zyro_minimal_border"
-                    app:strokeWidth="1dp">
+                    android:background="@drawable/bg_neu_thumb_frame">
 
-                    <ImageView
-                        android:id="@+id/ivThumbnail"
+                    <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:scaleType="centerCrop"
-                        android:contentDescription="@string/cd_thumbnail" />
+                        android:layout_margin="5dp"
+                        app:cardCornerRadius="16dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="0dp"
+                        app:cardBackgroundColor="@color/zyro_neu_base">
 
-                </com.google.android.material.card.MaterialCardView>
+                        <ImageView
+                            android:id="@+id/ivThumbnail"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:contentDescription="@string/cd_thumbnail" />
+
+                    </com.google.android.material.card.MaterialCardView>
+
+                </FrameLayout>
 
                 <TextView
                     android:id="@+id/tvVideoTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="18dp"
                     android:gravity="center"
                     android:maxLines="3"
                     android:ellipsize="end"
@@ -174,45 +203,55 @@
 
                 <TextView
                     android:id="@+id/tvStats"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_stats_chip"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp"
                     android:gravity="center"
-                    android:textSize="13sp"
+                    android:textSize="12sp"
                     android:textColor="@color/zyro_text_muted" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDownloadVideo"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="22dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:background="@drawable/bg_neu_button_selector"
                     android:text="@string/btn_download_video"
                     android:textAllCaps="false"
-                    app:cornerRadius="16dp"
-                    app:backgroundTint="@color/zyro_accent" />
+                    android:textColor="@color/zyro_accent"
+                    android:textStyle="bold"
+                    app:icon="@drawable/ic_download"
+                    app:iconTint="@color/zyro_accent"
+                    app:iconGravity="textStart" />
 
                 <LinearLayout
                     android:id="@+id/downloadProgressGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="16dp"
                     android:visibility="gone">
 
                     <ProgressBar
                         android:id="@+id/progressDownload"
                         style="?android:attr/progressBarStyleHorizontal"
                         android:layout_width="match_parent"
-                        android:layout_height="6dp"
+                        android:layout_height="8dp"
                         android:max="100"
                         android:progress="0"
-                        android:progressTint="@color/zyro_accent" />
+                        android:progressDrawable="@drawable/progress_neu_horizontal" />
 
                     <TextView
                         android:id="@+id/tvDownloadPercent"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="8dp"
                         android:gravity="center"
                         android:textSize="12sp"
                         android:textColor="@color/zyro_text_muted" />

@@ -3,5 +3,11 @@
     <style name="Theme.Zyro" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/zyro_primary</item>
         <item name="colorOnPrimary">@color/zyro_on_primary</item>
+        <item name="colorSecondary">@color/zyro_accent</item>
+        <item name="android:windowBackground">@color/zyro_neu_base</item>
+        <item name="android:statusBarColor">@color/zyro_neu_base</item>
+        <item name="android:navigationBarColor">@color/zyro_neu_base</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
     </style>
 </resources>
