@@ -1,26 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Panel konten utama: permukaan cembung (raised), hanya melengkung di atas. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <item android:top="3dp" android:left="3dp" android:right="0dp" android:bottom="0dp">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/zyro_neu_shadow_dark" />
-            <corners android:topLeftRadius="26dp" android:topRightRadius="26dp" />
-        </shape>
-    </item>
-
-    <item android:top="0dp" android:left="0dp" android:right="3dp" android:bottom="3dp">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/zyro_neu_shadow_light" />
-            <corners android:topLeftRadius="26dp" android:topRightRadius="26dp" />
-        </shape>
-    </item>
-
-    <item android:top="3dp" android:left="3dp" android:right="3dp" android:bottom="0dp">
-        <shape android:shape="rectangle">
-            <solid android:color="@color/zyro_neu_base" />
-            <corners android:topLeftRadius="22dp" android:topRightRadius="22dp" />
-        </shape>
-    </item>
-
+  <item><shape><gradient android:angle="270" android:startColor="#4DFFFFFF" android:endColor="#14FFFFFF"/><corners android:topLeftRadius="28dp" android:topRightRadius="28dp" android:bottomRightRadius="0dp" android:bottomLeftRadius="0dp"/></shape></item>
+  <item android:top="1dp" android:bottom="1dp" android:left="1dp" android:right="1dp"><shape><gradient android:angle="270" android:startColor="#222224" android:endColor="#19191B"/><corners android:topLeftRadius="27dp" android:topRightRadius="27dp" android:bottomRightRadius="0dp" android:bottomLeftRadius="0dp"/></shape></item>
 </layer-list>

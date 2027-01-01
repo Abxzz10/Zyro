@@ -114,7 +114,7 @@
                 android:background="@drawable/bg_neu_button_selector"
                 android:text="@string/btn_download"
                 android:textAllCaps="false"
-                android:textColor="@color/zyro_primary"
+                android:textColor="@color/btn_text"
                 android:textStyle="bold"
                 app:icon="@drawable/ic_download"
                 app:iconTint="@color/zyro_primary"
@@ -168,7 +168,7 @@
                         app:cardCornerRadius="14dp"
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp"
-                        app:cardBackgroundColor="@color/zyro_neu_base">
+                        app:cardBackgroundColor="@android:color/transparent">
 
                         <ImageView
                             android:id="@+id/ivThumbnail"
@@ -236,7 +236,7 @@
                         android:text="@string/btn_format_mp3"
                         android:textAllCaps="false"
                         android:textSize="12sp"
-                        android:textColor="@color/zyro_primary"
+                        android:textColor="@color/btn_text"
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
@@ -253,7 +253,7 @@
                         android:text="@string/btn_format_mp4"
                         android:textAllCaps="false"
                         android:textSize="12sp"
-                        android:textColor="@color/zyro_accent"
+                        android:textColor="@color/btn_text"
                         android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
@@ -270,7 +270,7 @@
                         android:text="@string/btn_format_mp4hd"
                         android:textAllCaps="false"
                         android:textSize="12sp"
-                        android:textColor="@color/zyro_primary_dark"
+                        android:textColor="@color/btn_text"
                         android:textStyle="bold" />
 
                 </LinearLayout>
