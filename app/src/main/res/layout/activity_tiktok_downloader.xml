@@ -26,7 +26,7 @@
 <com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="56dp" android:id="@+id/btnDownloadVideo" android:text="@string/btn_download_video" android:textAllCaps="false" android:textSize="15sp" android:textStyle="bold" android:letterSpacing="0" android:background="@drawable/bg_btn_primary" android:textColor="@color/btn_primary_text" app:backgroundTint="@null" android:layout_marginTop="24dp"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:id="@+id/downloadProgressGroup" android:visibility="gone" android:layout_marginTop="20dp">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:textColor="#FFFFFF" android:id="@+id/tvDownloadPercent" android:gravity="center" android:textStyle="bold"/>
-<ProgressBar android:layout_width="match_parent" android:layout_height="3dp" android:id="@+id/progressDownload" android:style="?android:attr/progressBarStyleHorizontal" android:max="100" android:progressDrawable="@drawable/progress_neu_horizontal" android:layout_marginTop="8dp"/>
+<ProgressBar android:layout_width="match_parent" android:layout_height="3dp" android:id="@+id/progressDownload" style="?android:attr/progressBarStyleHorizontal" android:max="100" android:progressDrawable="@drawable/progress_neu_horizontal" android:layout_marginTop="8dp"/>
 </LinearLayout>
 </LinearLayout>
 </LinearLayout>
